@@ -18,12 +18,12 @@ function App() {
 
         {/* Main Layout */}
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-[auto,1fr] gap-6 lg:gap-8 items-start">
+          <div className="flex flex-row gap-6 lg:gap-8 items-start justify-center">
             {/* Left: Control Panel */}
-            <div className="w-full lg:w-80">
+            <div className="w-80 flex-shrink-0">
               <ControlPanel />
 
-              {/* Status Bar - below controls on desktop */}
+              {/* Status Bar - below controls */}
               <div className="mt-6">
                 <StatusBar />
               </div>
