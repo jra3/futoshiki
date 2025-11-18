@@ -1,7 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import type { Difficulty, Inequality } from '@/types/puzzle';
 import { generatePuzzle } from '@/lib/generator';
-import { isValidPlacement } from '@/lib/validation';
 
 interface GameState {
   size: number;
