@@ -83,7 +83,7 @@ export function ControlPanel() {
         <div className="space-y-2 pt-4">
           <Button
             onClick={handleNewPuzzle}
-            className="w-full h-14 text-lg font-bold bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white shadow-lg transform hover:scale-105 transition-all"
+            className="w-full h-14 text-lg font-bold bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white shadow-lg transition-all"
           >
             🎲 New Puzzle
           </Button>
