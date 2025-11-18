@@ -1,6 +1,5 @@
 import type { Inequality, SolverResult } from '@/types/puzzle';
 import {
-  isValidPlacement,
   isGridComplete,
   getPossibleValues,
 } from './validation';

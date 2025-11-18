@@ -1,7 +1,7 @@
 import type { Inequality, Difficulty } from '@/types/puzzle';
 import { isValidInRow, isValidInColumn } from './validation';
 import { shuffledNumbers } from './utils/shuffle';
-import { countSolutions, hasUniqueSolution } from './solver';
+import { hasUniqueSolution } from './solver';
 
 /**
  * Generate a complete valid Latin square (filled grid)
@@ -139,8 +139,7 @@ function getTargetClueCount(size: number, difficulty: Difficulty): number {
 export function removeClues(
   solution: number[][],
   inequalities: Inequality[],
-  difficulty: Difficulty,
-  maxAttemptsPerCell: number = 3
+  difficulty: Difficulty
 ): number[][] {
   const size = solution.length;
   const grid = solution.map(row => [...row]);
