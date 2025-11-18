@@ -1,22 +1,13 @@
 import { useGame } from '@/contexts/GameContext';
 
 export function StatusBar() {
-  const { errors, isComplete, isCorrect, elapsedTime } = useGame();
-
-  const formatTime = (seconds: number): string => {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
-  };
+  const { errors, isComplete, isCorrect } = useGame();
 
   if (isComplete && isCorrect) {
     return (
       <div className="text-center py-6 px-4 bg-gradient-to-r from-green-100 to-emerald-100 rounded-2xl border-4 border-green-400 shadow-lg animate-bounce">
-        <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-green-700 mb-2">
+        <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-green-700">
           🎉 Amazing! You did it! 🎉
-        </div>
-        <div className="text-xl sm:text-2xl text-green-600">
-          Time: {formatTime(elapsedTime)}
         </div>
       </div>
     );
