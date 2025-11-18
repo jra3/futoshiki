@@ -69,10 +69,11 @@ export function Cell({ row, col }: CellProps) {
     <div
       className={cn(
         'flex items-center justify-center',
-        'w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20',
-        'rounded-lg transition-all duration-200',
+        'w-20 h-20',
+        'min-w-20 min-h-20 max-w-20 max-h-20',
+        'rounded-lg',
         'cursor-pointer select-none',
-        'text-2xl sm:text-3xl md:text-4xl font-semibold',
+        'text-4xl font-semibold',
         // Given clue styling
         isGiven && 'bg-gradient-to-br from-blue-100 to-blue-200 text-blue-900 font-bold cursor-default',
         // User input styling
