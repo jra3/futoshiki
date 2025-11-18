@@ -168,13 +168,20 @@ The entire application must compile to static assets:
 
 ## Development Workflow
 
-### Build Commands (to be defined in package.json)
+### Build Commands
+```bash
+npm run dev        # Start development server (Vite)
+npm run build      # Build for production (TypeScript compile + Vite build)
+npm run preview    # Preview production build locally
+npm run type-check # Run TypeScript type checking without emitting files
 ```
-npm run dev        # Start development server
-npm run build      # Build for production
-npm run preview    # Preview production build
-npm run type-check # TypeScript type checking
-```
+
+### Tech Stack
+- **Build Tool**: Vite
+- **Framework**: React 19 with TypeScript
+- **Styling**: Tailwind CSS v4
+- **UI Components**: ShadCN UI (configured in components.json)
+- **Path Aliases**: `@/*` maps to `src/*`
 
 ### Testing Strategy
 - Unit tests for solver algorithm
