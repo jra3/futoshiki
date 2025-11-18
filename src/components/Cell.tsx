@@ -79,7 +79,7 @@ export function Cell({ row, col }: CellProps) {
         !isGiven && value === 0 && 'bg-white border-2 border-dashed border-gray-300 text-gray-700 hover:border-blue-300',
         !isGiven && value !== 0 && 'bg-white border-2 border-gray-400 text-gray-800',
         // Selected state
-        isSelected && !isGiven && 'ring-4 ring-blue-400 ring-offset-2 scale-105 shadow-lg',
+        isSelected && !isGiven && 'ring-4 ring-blue-400 ring-offset-2 shadow-lg',
         // Error state
         hasError && 'bg-red-100 border-red-400 text-red-700 animate-shake',
         // Focus styles
