@@ -183,29 +183,66 @@ npm run type-check # Run TypeScript type checking without emitting files
 - **UI Components**: ShadCN UI (configured in components.json)
 - **Path Aliases**: `@/*` maps to `src/*`
 
-### Testing Strategy
-- Unit tests for solver algorithm
-- Unit tests for puzzle generator (verify uniqueness)
-- Unit tests for validation logic
-- Manual UI testing for user interactions
+### Testing
+```bash
+npm run test         # Run tests in watch mode
+npm run test:ui      # Run tests with UI
+npm run test:run     # Run tests once
+```
 
-## Key Implementation Notes
+Currently: **53 tests, all passing**
+- 18 validation tests
+- 17 solver tests
+- 18 generator tests
 
-### Puzzle Generation Algorithm
-The generator must guarantee unique solutions:
-1. Start with a complete valid grid
-2. Add random inequality constraints
-3. Remove numbers one at a time
-4. After each removal, run solver to verify exactly one solution exists
-5. If multiple solutions exist, restore the number and try removing a different one
-6. Continue until minimum clues reached or no more safe removals
+## Implemented Core Engine
 
-### Solver Performance
-For larger grids (6x6+), optimization is critical:
-- Use constraint propagation to reduce search space
-- Implement naked singles, hidden singles techniques
-- Consider using a SAT solver for very hard puzzles
-- Provide timeout mechanism to prevent browser hang
+### Puzzle Generation Algorithm (IMPLEMENTED)
+
+The generator uses the **generate-and-remove approach** to guarantee unique solutions:
+
+1. **Generate Complete Latin Square** (`generateLatinSquare`)
+   - Uses randomized backtracking to fill NxN grid
+   - Each row and column contains 1-N exactly once
+   - Randomization ensures variety in generated puzzles
+
+2. **Add Inequality Constraints** (`generateInequalities`)
+   - Randomly places < and > symbols between adjacent cells
+   - Count varies by difficulty (easy: 40%, medium: 25%, hard: 15% of max)
+   - All constraints are verified against the solution
+
+3. **Remove Clues** (`removeClues`)
+   - Iteratively removes numbers from random positions
+   - After each removal, verifies puzzle still has exactly ONE solution
+   - Uses `countSolutions()` which stops at 2 for efficiency
+   - Continues until target difficulty is reached
+
+4. **Verification**
+   - `hasUniqueSolution()` ensures exactly 1 solution
+   - `isValidSolution()` verifies complete grids satisfy all constraints
+
+### Solver Implementation (IMPLEMENTED)
+
+Backtracking solver with optimizations:
+- **MRV Heuristic**: Chooses cells with fewest legal values first (src/lib/solver.ts:18)
+- **Forward Checking**: Validates constraints before placing values
+- **Early Termination**: Solution counter stops at maxCount (default: 2)
+- **Constraint Propagation**: Uses `getPossibleValues()` to reduce search space
+
+Key functions:
+- `solve()`: Find a solution to a puzzle
+- `countSolutions()`: Count solutions (stops early for performance)
+- `hasUniqueSolution()`: Verify exactly one solution exists
+- `isValidSolution()`: Validate a completed grid
+
+### Validation System (IMPLEMENTED)
+
+Core validation utilities in `src/lib/validation.ts`:
+- `isValidInRow()`: Check row uniqueness
+- `isValidInColumn()`: Check column uniqueness
+- `checkInequalityConstraints()`: Verify all < and > constraints
+- `isValidPlacement()`: Combined validation for a single cell
+- `getPossibleValues()`: Get legal values for a cell (used by solver)
 
 ### Static Deployment Considerations
 - All randomness must use client-side `Math.random()`
