@@ -18,21 +18,21 @@ function App() {
 
         {/* Main Layout */}
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr,auto] gap-6 lg:gap-8 items-start">
-            {/* Left: Puzzle Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-[auto,1fr] gap-6 lg:gap-8 items-start">
+            {/* Left: Control Panel */}
+            <div className="w-full lg:w-80">
+              <ControlPanel />
+
+              {/* Status Bar - below controls on desktop */}
+              <div className="mt-6">
+                <StatusBar />
+              </div>
+            </div>
+
+            {/* Right: Puzzle Grid */}
             <div className="flex justify-center">
               <FutoshikiGrid />
             </div>
-
-            {/* Right: Control Panel */}
-            <div className="w-full lg:w-80">
-              <ControlPanel />
-            </div>
-          </div>
-
-          {/* Status Bar */}
-          <div className="mt-6">
-            <StatusBar />
           </div>
         </div>
       </div>
