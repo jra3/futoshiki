@@ -101,10 +101,34 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
             newErrors.add(`${r},${col}`);
           }
         }
+      }
+    }
 
-        // Check inequality constraints
-        if (!isValidPlacement(grid, inequalities, row, col, value)) {
-          newErrors.add(`${row},${col}`);
+    // Check inequality constraints
+    for (const constraint of inequalities) {
+      let leftRow = constraint.row;
+      let leftCol = constraint.col;
+      let rightRow = constraint.row;
+      let rightCol = constraint.col;
+
+      if (constraint.direction === 'right') {
+        rightCol++;
+      } else {
+        rightRow++;
+      }
+
+      const leftVal = grid[leftRow][leftCol];
+      const rightVal = grid[rightRow][rightCol];
+
+      // Only check if both cells are filled
+      if (leftVal !== 0 && rightVal !== 0) {
+        const isValid = constraint.type === '>'
+          ? leftVal > rightVal
+          : leftVal < rightVal;
+
+        if (!isValid) {
+          newErrors.add(`${leftRow},${leftCol}`);
+          newErrors.add(`${rightRow},${rightCol}`);
         }
       }
     }
