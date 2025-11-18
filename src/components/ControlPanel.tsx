@@ -11,7 +11,7 @@ import {
 import type { Difficulty } from '@/types/puzzle';
 
 export function ControlPanel() {
-  const { size, difficulty, newPuzzle, checkSolution, showSolution, clearUserInput, getHint, hintsUsed } = useGame();
+  const { size, difficulty, newPuzzle, showSolution, clearUserInput, getHint, hintsUsed } = useGame();
 
   const handleSizeChange = (value: string) => {
     const newSize = parseInt(value);
@@ -86,14 +86,6 @@ export function ControlPanel() {
             className="w-full h-14 text-lg font-bold bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white shadow-lg transition-all"
           >
             🎲 New Puzzle
-          </Button>
-
-          <Button
-            onClick={checkSolution}
-            variant="outline"
-            className="w-full h-12 text-lg font-semibold border-2 border-green-400 text-green-700 hover:bg-green-50"
-          >
-            ✓ Check
           </Button>
 
           <Button
