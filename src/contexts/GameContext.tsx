@@ -62,8 +62,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
   const newPuzzle = useCallback((newSize: number, newDifficulty: Difficulty) => {
     const generated = generatePuzzle(newSize, newDifficulty);
 
-    setSize(newSize);
-    setDifficulty(newDifficulty);
+    // Set all state in a batch, with size/difficulty last to prevent rendering issues
     setPuzzle(generated.puzzle);
     setSolution(generated.solution);
     setInequalities(generated.inequalities);
@@ -76,6 +75,8 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     setElapsedTime(0);
     setIsPaused(false);
     setHintsUsed(0);
+    setSize(newSize);
+    setDifficulty(newDifficulty);
   }, []);
 
   const validateGrid = useCallback((grid: number[][]): Set<string> => {
