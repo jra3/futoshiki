@@ -16,17 +16,17 @@ function App() {
           <Timer />
         </div>
 
+        {/* Status Bar - full width banner */}
+        <div className="max-w-7xl mx-auto mb-6">
+          <StatusBar />
+        </div>
+
         {/* Main Layout */}
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-row gap-6 lg:gap-8 items-start justify-center">
             {/* Left: Control Panel */}
             <div className="w-80 flex-shrink-0">
               <ControlPanel />
-
-              {/* Status Bar - below controls */}
-              <div className="mt-6">
-                <StatusBar />
-              </div>
             </div>
 
             {/* Right: Puzzle Grid */}
